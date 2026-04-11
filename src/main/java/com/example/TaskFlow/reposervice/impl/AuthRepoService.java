@@ -1,0 +1,26 @@
+package com.example.TaskFlow.reposervice.impl;
+
+import com.example.TaskFlow.entity.User;
+import com.example.TaskFlow.reposervice.IAuthRepoService;
+import com.example.TaskFlow.repository.AuthRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AuthRepoService implements IAuthRepoService {
+
+    @Autowired
+    private AuthRepository authRepository;
+
+    @Override
+    public User registerUser(User user) {
+        try {
+            return authRepository.save(user);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+
+}
