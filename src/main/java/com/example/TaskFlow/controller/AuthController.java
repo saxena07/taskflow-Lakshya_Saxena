@@ -29,8 +29,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ServiceResponse<UserLoginResponse> register(@Valid @RequestBody final UserLoginRequest userLoginRequest) {
-//        UserLoginResponse userLoginResponse = userService.loginUser(userLoginRequest);
-//        return new ServiceResponse<>(userLoginResponse);
-        return null;
+        UserLoginResponse userLoginResponse = userService.loginUser(userLoginRequest);
+        return new ServiceResponse<>(userLoginResponse, Constants.USER_LOGGED_IN);
     }
 }

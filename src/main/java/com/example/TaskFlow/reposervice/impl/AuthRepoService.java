@@ -6,6 +6,8 @@ import com.example.TaskFlow.repository.AuthRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class AuthRepoService implements IAuthRepoService {
 
@@ -16,6 +18,16 @@ public class AuthRepoService implements IAuthRepoService {
     public User registerUser(User user) {
         try {
             return authRepository.save(user);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public Optional<User> getUserByEmail(final String email) {
+        try {
+            return authRepository.findByEmail(email);
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }

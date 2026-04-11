@@ -15,4 +15,9 @@ public class PasswordUtil {
             throw new RuntimeException("Error hashing password", e);
         }
     }
+
+    public static Boolean verifyPassword(String password, String expectedHash) {
+        String hashedPassword = hashPassword(password);
+        return hashedPassword.equals(expectedHash);
+    }
 }
