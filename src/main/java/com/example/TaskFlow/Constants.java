@@ -14,5 +14,7 @@ public class Constants {
 
     public static final String TASK_CREATED = "Task created successfully.";
     public static final String TASKS_FETCHED = "Tasks fetched successfully.";
+    public static final String TASK_UPDATED = "Task updated successfully.";
+    public static final String TASK_NOT_FOUND = "Task not found.";
     public static final String TASK_DELETED = "Task deleted successfully.";
 }

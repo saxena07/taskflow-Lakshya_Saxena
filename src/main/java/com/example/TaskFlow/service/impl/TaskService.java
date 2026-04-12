@@ -3,11 +3,13 @@ package com.example.TaskFlow.service.impl;
 import com.example.TaskFlow.entity.Project;
 import com.example.TaskFlow.entity.Task;
 import com.example.TaskFlow.entity.User;
+import com.example.TaskFlow.enums.TaskPriority;
 import com.example.TaskFlow.enums.TaskStatus;
 import com.example.TaskFlow.mapper.AuthMapper;
 import com.example.TaskFlow.mapper.ProjectMapper;
 import com.example.TaskFlow.mapper.TaskMapper;
 import com.example.TaskFlow.model.request.CreateTaskRequest;
+import com.example.TaskFlow.model.request.UpdateTaskRequest;
 import com.example.TaskFlow.model.response.TaskResponse;
 import com.example.TaskFlow.model.response.TasksResponse;
 import com.example.TaskFlow.reposervice.IAuthRepoService;
@@ -15,12 +17,15 @@ import com.example.TaskFlow.reposervice.IProjectRepoService;
 import com.example.TaskFlow.reposervice.ITaskRepoService;
 import com.example.TaskFlow.service.ITaskService;
 import com.example.TaskFlow.specification.TaskSpecification;
+import com.example.TaskFlow.util.ProjectUtil;
+import com.example.TaskFlow.util.TaskUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -70,6 +75,44 @@ public class TaskService implements ITaskService {
                 .and(TaskSpecification.hasAssignee(assigneeId));
         List<Task> tasks = taskRepoService.getTasks(spec);
         return tasks.stream().map(task -> taskMapper.mapToTasksResponse(task)).toList();
+    }
+
+    @Override
+    public TaskResponse updateTask(UUID id, UpdateTaskRequest updateTaskRequest) {
+        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+        TaskUtil.validateTask(task, getCurrentUser());
+        task = taskRepoService.createTask(task);
+        return taskMapper.mapToTaskResponse(task);
+    }
+
+    @Override
+    public void deleteTask(UUID id) {
+        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+        TaskUtil.validateTask(task, getCurrentUser());
+        taskRepoService.deleteTask(task);
+    }
+
+    private void updateTask(Task task, UpdateTaskRequest updateTaskRequest) {
+        if (updateTaskRequest.getTitle() != null) {
+            task.setTitle(updateTaskRequest.getTitle());
+        }
+        if (updateTaskRequest.getDescription() != null) {
+            task.setDescription(updateTaskRequest.getDescription());
+        }
+        if (updateTaskRequest.getPriority() != null) {
+            task.setPriority(TaskPriority.from(updateTaskRequest.getPriority()));
+        }
+        if (updateTaskRequest.getDueDate() != null) {
+            task.setDueDate(LocalDate.parse(updateTaskRequest.getDueDate()));
+        }
+        if (updateTaskRequest.getStatus() != null) {
+            task.setStatus(TaskStatus.from(updateTaskRequest.getStatus()));
+        }
+        if (updateTaskRequest.getAssigneeId() != null) {
+            User assignee = authRepoService.getUserById(updateTaskRequest.getAssigneeId())
+                    .orElseThrow(() -> new RuntimeException("Assignee not found with email: " + updateTaskRequest.getAssigneeId()));
+            task.setAssignee(assignee);
+        }
     }
 
     private User getCurrentUser() {

@@ -8,6 +8,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -29,6 +30,25 @@ public class TaskRepoService implements ITaskRepoService {
     @Override
     public List<Task> getTasks(Specification<Task> spec) {
         return taskRepository.findAll(spec);
+    }
+
+    @Override
+    public Optional<Task> getTaskById(UUID id) {
+        try {
+            return taskRepository.findById(id);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public void deleteTask(Task task) {
+        try {
+            taskRepository.delete(task);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
     }
 
 }
