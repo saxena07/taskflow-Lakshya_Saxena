@@ -28,7 +28,7 @@ public class TaskController {
         return new ServiceResponse<>(taskResponse, Constants.TASK_UPDATED);
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public ResponseEntity<ServiceResponse<String>> deleteTask(@PathVariable UUID id) {
         taskService.deleteTask(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT)

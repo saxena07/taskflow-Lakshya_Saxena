@@ -21,5 +21,6 @@ public class UserAuthRequest {
     @NotNull
     public String password;
     @Email(message = "Email should be valid")
+    @NotNull
     public String email;
 }

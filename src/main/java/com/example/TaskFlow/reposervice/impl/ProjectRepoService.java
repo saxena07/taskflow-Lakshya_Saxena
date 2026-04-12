@@ -48,7 +48,7 @@ public class ProjectRepoService implements IProjectRepoService {
     @Override
     public List<Project> getProjectsByUserId(UUID id) {
         try {
-            projectRepository.getProjectsByUserId(id);
+            return projectRepository.getProjectsByUserId(id);
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }
@@ -58,7 +58,7 @@ public class ProjectRepoService implements IProjectRepoService {
     @Override
     public List<Project> getProjectsByProjectId(UUID projectId) {
         try {
-            projectRepository.getProjectsByProjectId(projectId);
+            return projectRepository.getProjectsByProjectId(projectId);
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }

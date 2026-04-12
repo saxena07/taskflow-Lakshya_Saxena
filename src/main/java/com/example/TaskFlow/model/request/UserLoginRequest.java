@@ -1,5 +1,6 @@
 package com.example.TaskFlow.model.request;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,6 +13,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UserLoginRequest {
 
+    @Email(message = "email should be valid")
     @NotNull
     private String email;
 

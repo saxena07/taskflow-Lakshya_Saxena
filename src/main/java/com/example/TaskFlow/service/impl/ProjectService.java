@@ -3,6 +3,7 @@ package com.example.TaskFlow.service.impl;
 import com.example.TaskFlow.entity.Project;
 import com.example.TaskFlow.entity.Task;
 import com.example.TaskFlow.entity.User;
+import com.example.TaskFlow.exception.EntityNotFoundException;
 import com.example.TaskFlow.mapper.ProjectMapper;
 import com.example.TaskFlow.mapper.TaskMapper;
 import com.example.TaskFlow.model.request.CreateProjectRequest;
@@ -56,7 +57,7 @@ public class ProjectService implements IProjectService {
 
     @Override
     public ProjectResponse updateProject(UUID id, UpdateProjectRequest updateProjectRequest) {
-        Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new RuntimeException("Project not found with id: " + id));
+        Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new EntityNotFoundException("Project not found with id: " + id));
         ProjectUtil.validateProject(project, getCurrentUser());
         if(Objects.nonNull(updateProjectRequest.getName())) {
             project.setName(updateProjectRequest.getName());
@@ -70,20 +71,27 @@ public class ProjectService implements IProjectService {
 
     @Override
     public void deleteProject(UUID id) {
-        Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new RuntimeException("Project not found with id: " + id));
+        Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new EntityNotFoundException("Project not found with id: " + id));
         ProjectUtil.validateProject(project, getCurrentUser());
+        List<Task> tasks = taskRepoService.getTasksByProjectId(id);
+        if (!tasks.isEmpty()) {
+            tasks.forEach(task -> taskRepoService.deleteTask(task));
+        }
         projectRepoService.deleteProject(project);
     }
 
     @Override
     public List<ProjectResponse> getProjects() {
         List<Project> projects = projectRepoService.getProjectsByUserId(getCurrentUser().getId());
+        if(Objects.isNull(projects) || projects.isEmpty()) {
+            return null;
+        }
         return projects.stream().map(project -> projectMapper.mapToProjectResponse(project)).toList();
     }
 
     @Override
     public ProjectFetchResponse getProjectById(UUID id) {
-        Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new RuntimeException("Project not found with id: " + id));
+        Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new EntityNotFoundException("Project not found with id: " + id));
         List<Task> tasks = taskRepoService.getTasksByProjectId(id);
         List<TasksResponse> taskResponses = tasks.stream().map(task -> taskMapper.mapToTasksResponse(task)).toList();
         return projectMapper.mapToProjectFetchResponse(project, taskResponses);
@@ -94,6 +102,6 @@ public class ProjectService implements IProjectService {
                 SecurityContextHolder.getContext().getAuthentication();
         String userEmail = auth.getPrincipal().toString();
         return authRepoService
-                .getUserByEmail(userEmail).orElseThrow(() -> new RuntimeException("User not found with email: " + userEmail));
+                .getUserByEmail(userEmail).orElseThrow(() -> new EntityNotFoundException("User not found with email: " + userEmail));
     }
 }

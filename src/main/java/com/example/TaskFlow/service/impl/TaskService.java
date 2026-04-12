@@ -5,6 +5,7 @@ import com.example.TaskFlow.entity.Task;
 import com.example.TaskFlow.entity.User;
 import com.example.TaskFlow.enums.TaskPriority;
 import com.example.TaskFlow.enums.TaskStatus;
+import com.example.TaskFlow.exception.EntityNotFoundException;
 import com.example.TaskFlow.mapper.AuthMapper;
 import com.example.TaskFlow.mapper.ProjectMapper;
 import com.example.TaskFlow.mapper.TaskMapper;
@@ -53,9 +54,9 @@ public class TaskService implements ITaskService {
     @Override
     public TaskResponse createTask(UUID projectId, final CreateTaskRequest createTaskRequest) {
         User assignee = authRepoService.getUserById(createTaskRequest.getAssigneeId())
-                .orElseThrow(() -> new RuntimeException("User not found with email: " + createTaskRequest.getAssigneeId()));
+                .orElseThrow(() -> new EntityNotFoundException("User not found with email: " + createTaskRequest.getAssigneeId()));
         Project project = projectRepoService.getProjectById(projectId)
-                .orElseThrow(() -> new RuntimeException("Project not found with id: " + projectId));
+                .orElseThrow(() -> new EntityNotFoundException("Project not found with id: " + projectId));
         Task task = Task.builder().title(createTaskRequest.getTitle())
                 .description(createTaskRequest.getDescription())
                 .priority(createTaskRequest.getPriority())
@@ -79,15 +80,16 @@ public class TaskService implements ITaskService {
 
     @Override
     public TaskResponse updateTask(UUID id, UpdateTaskRequest updateTaskRequest) {
-        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new EntityNotFoundException("Task not found with id: " + id));
         TaskUtil.validateTask(task, getCurrentUser());
+        updateTask(task, updateTaskRequest);
         task = taskRepoService.createTask(task);
         return taskMapper.mapToTaskResponse(task);
     }
 
     @Override
     public void deleteTask(UUID id) {
-        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new RuntimeException("Task not found with id: " + id));
+        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new EntityNotFoundException("Task not found with id: " + id));
         TaskUtil.validateTask(task, getCurrentUser());
         taskRepoService.deleteTask(task);
     }
@@ -110,7 +112,7 @@ public class TaskService implements ITaskService {
         }
         if (updateTaskRequest.getAssigneeId() != null) {
             User assignee = authRepoService.getUserById(updateTaskRequest.getAssigneeId())
-                    .orElseThrow(() -> new RuntimeException("Assignee not found with email: " + updateTaskRequest.getAssigneeId()));
+                    .orElseThrow(() -> new EntityNotFoundException("Assignee not found with email: " + updateTaskRequest.getAssigneeId()));
             task.setAssignee(assignee);
         }
     }
@@ -120,6 +122,6 @@ public class TaskService implements ITaskService {
                 SecurityContextHolder.getContext().getAuthentication();
         String userEmail = auth.getPrincipal().toString();
         return authRepoService
-                .getUserByEmail(userEmail).orElseThrow(() -> new RuntimeException("User not found with email: " + userEmail));
+                .getUserByEmail(userEmail).orElseThrow(() -> new EntityNotFoundException("User not found with email: " + userEmail));
     }
 }
