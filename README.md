@@ -52,7 +52,8 @@ email : testuser2@example.com
 password : password
 ```
 <h2>6. API Reference</h2>
-===================================================
+
+https://github.com/saxena07/taskflow-Lakshya_Saxena/blob/main/TaskFlow.postman_collection.json <hr>
 
 <h2>7. What You'd Do With More Time</h2>
 
