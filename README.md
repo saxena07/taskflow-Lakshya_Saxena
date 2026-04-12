@@ -26,6 +26,7 @@ One-command setup using Docker <br>
 * Chose **Log4j2** for logging, aligning with structured logging approaches similar to `slog`, `zap`, or `logrus` in Go, enabling better observability and debugging.
 * Introduced **utility classes** for common reusable logic (e.g., password handling, date-time utilities) to reduce duplication and improve code maintainability, at the cost of careful static usage management.
 * Stored `created_at` and `updated_at` as **epoch seconds (BIGINT)** for consistency and timezone-agnostic handling, trading off direct SQL readability compared to timestamp types.
+* Layered architecture (Controller → Service → RepoService -> Repository). Separated Service and RepoService layers to decouple business logic from data access abstraction, improving maintainability and testability at the cost of slight additional complexity.
 
 <h2>3. Running Locally</h2>
 
