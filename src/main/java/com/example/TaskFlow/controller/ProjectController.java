@@ -2,16 +2,21 @@ package com.example.TaskFlow.controller;
 
 import com.example.TaskFlow.Constants;
 import com.example.TaskFlow.model.request.CreateProjectRequest;
+import com.example.TaskFlow.model.request.CreateTaskRequest;
 import com.example.TaskFlow.model.request.UpdateProjectRequest;
 import com.example.TaskFlow.model.response.ProjectResponse;
 import com.example.TaskFlow.model.response.ServiceResponse;
+import com.example.TaskFlow.model.response.TaskResponse;
+import com.example.TaskFlow.model.response.TasksResponse;
 import com.example.TaskFlow.service.IProjectService;
+import com.example.TaskFlow.service.ITaskService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -20,6 +25,9 @@ public class ProjectController {
 
     @Autowired
     private IProjectService projectService;
+
+    @Autowired
+    private ITaskService taskService;
 
     @PostMapping("/")
     public ResponseEntity<ServiceResponse<ProjectResponse>> register(@Valid @RequestBody final CreateProjectRequest createProjectRequest) {
@@ -42,5 +50,20 @@ public class ProjectController {
         projectService.deleteProject(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT)
                 .body(new ServiceResponse<>(null, Constants.PROJECT_DELETED));
+    }
+
+    @PostMapping("/{id}/tasks")
+    public ResponseEntity<ServiceResponse<TaskResponse>> register(@PathVariable UUID id, @Valid @RequestBody final CreateTaskRequest createTaskRequest) {
+        TaskResponse taskResponse = taskService.createTask(id, createTaskRequest);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ServiceResponse<>(taskResponse, Constants.TASK_CREATED));
+    }
+
+    @GetMapping("/{id}/tasks")
+    public ResponseEntity<ServiceResponse<List<TasksResponse>>> register(@PathVariable UUID id,
+                                                                         @RequestParam(required = false) String status, @RequestParam(required = false) UUID assignee) {
+        List<TasksResponse> taskResponses = taskService.getTasks(id, status, assignee);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ServiceResponse<>(taskResponses, Constants.TASKS_FETCHED));
     }
 }

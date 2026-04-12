@@ -48,6 +48,17 @@ public class Task extends AbstractEntity {
     @JoinColumn(name = "assignee_id", nullable = false)
     private User assignee;
 
+    @JsonBackReference
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "task_creator_id", nullable = false)
+    private User taskCreator;
+
+    @PrePersist
+    protected void onTaskCreate() {
+        this.updatedAt = DateTimeUtil.getCurrentEpochSeconds();
+        this.status = TaskStatus.TODO;
+    }
+
     @PreUpdate
     protected void onUpdate() {
         this.updatedAt = DateTimeUtil.getCurrentEpochSeconds();

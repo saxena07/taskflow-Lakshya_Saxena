@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class AuthRepoService implements IAuthRepoService {
@@ -28,6 +29,16 @@ public class AuthRepoService implements IAuthRepoService {
     public Optional<User> getUserByEmail(final String email) {
         try {
             return authRepository.findByEmail(email);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public Optional<User> getUserById(final UUID id) {
+        try {
+            return authRepository.findById(id);
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }
