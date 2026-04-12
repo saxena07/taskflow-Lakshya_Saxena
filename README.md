@@ -34,8 +34,9 @@ One-command setup using Docker <br>
 <h2>3. Running Locally</h2>
 
 ```bash
-git clone https://github.com/your-name/taskflow
-cd taskflow
+git clone https://github.com/saxena07/taskflow-Lakshya_Saxena.git
+cd taskflow-Lakshya_Saxena
+cp .env.example .env
 docker compose up --build
 ```
 
