@@ -45,7 +45,7 @@ docker compose up --build
 I started working on springboot 4.0.5 version due to which flyway migrations aren't starting on their own. We have to run a command to run it.
 Right now, schema creation part is handled by Hibernate. And Flyway cannot work when Hibernate schema creation is active.
 ```bash
-cd taskflow
+cd taskflow-Lakshya_Saxena
 docker exec -i taskflow-postgres psql -U postgres -d taskflowDB < db-init/seed_data.sql
 ```
 
