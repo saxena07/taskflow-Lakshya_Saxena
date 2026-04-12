@@ -62,4 +62,8 @@ public class JwtUtil {
                 .before(new Date());
     }
 
+     public List<String> getUserRoles(String token) {
+        return extractClaims(token).get("roles", List.class);
+    }
+
 }

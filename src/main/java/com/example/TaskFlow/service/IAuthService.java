@@ -8,7 +8,7 @@ import jakarta.validation.Valid;
 
 public interface IAuthService {
 
-    public UserAuthResponse registerUser(final UserAuthRequest userRequest);
+    public UserAuthResponse registerUser(@Valid final UserAuthRequest userRequest);
 
-    public UserLoginResponse loginUser(final UserLoginRequest userLoginRequest);
+    public UserLoginResponse loginUser(@Valid final UserLoginRequest userLoginRequest);
 }
