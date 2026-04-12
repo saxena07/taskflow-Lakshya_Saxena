@@ -4,10 +4,7 @@ import com.example.TaskFlow.Constants;
 import com.example.TaskFlow.model.request.CreateProjectRequest;
 import com.example.TaskFlow.model.request.CreateTaskRequest;
 import com.example.TaskFlow.model.request.UpdateProjectRequest;
-import com.example.TaskFlow.model.response.ProjectResponse;
-import com.example.TaskFlow.model.response.ServiceResponse;
-import com.example.TaskFlow.model.response.TaskResponse;
-import com.example.TaskFlow.model.response.TasksResponse;
+import com.example.TaskFlow.model.response.*;
 import com.example.TaskFlow.service.IProjectService;
 import com.example.TaskFlow.service.ITaskService;
 import jakarta.validation.Valid;
@@ -28,6 +25,20 @@ public class ProjectController {
 
     @Autowired
     private ITaskService taskService;
+
+    @GetMapping("/")
+    public ResponseEntity<ServiceResponse<List<ProjectResponse>>> getProjects() {
+        List<ProjectResponse> projectResponses = projectService.getProjects();
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ServiceResponse<>(projectResponses, Constants.PROJECTS_FETCHED));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ServiceResponse<ProjectFetchResponse>> getProjectById(@PathVariable UUID id) {
+        ProjectFetchResponse projectFetchResponse = projectService.getProjectById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(new ServiceResponse<>(projectFetchResponse, Constants.PROJECT_FETCHED));
+    }
 
     @PostMapping("/")
     public ResponseEntity<ServiceResponse<ProjectResponse>> register(@Valid @RequestBody final CreateProjectRequest createProjectRequest) {

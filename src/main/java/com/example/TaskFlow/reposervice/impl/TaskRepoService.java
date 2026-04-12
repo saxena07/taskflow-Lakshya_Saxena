@@ -43,6 +43,16 @@ public class TaskRepoService implements ITaskRepoService {
     }
 
     @Override
+    public List<Task> getTasksByProjectId(UUID id) {
+        try {
+            return taskRepository.getTaskByProjectId(id);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
     public void deleteTask(Task task) {
         try {
             taskRepository.delete(task);

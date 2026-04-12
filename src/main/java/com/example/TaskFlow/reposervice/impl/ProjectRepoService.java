@@ -6,6 +6,7 @@ import com.example.TaskFlow.repository.ProjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -42,5 +43,25 @@ public class ProjectRepoService implements IProjectRepoService {
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public List<Project> getProjectsByUserId(UUID id) {
+        try {
+            projectRepository.getProjectsByUserId(id);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public List<Project> getProjectsByProjectId(UUID projectId) {
+        try {
+            projectRepository.getProjectsByProjectId(projectId);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }

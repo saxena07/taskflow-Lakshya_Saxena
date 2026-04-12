@@ -1,12 +1,18 @@
 package com.example.TaskFlow.service.impl;
 
 import com.example.TaskFlow.entity.Project;
+import com.example.TaskFlow.entity.Task;
 import com.example.TaskFlow.entity.User;
+import com.example.TaskFlow.mapper.ProjectMapper;
+import com.example.TaskFlow.mapper.TaskMapper;
 import com.example.TaskFlow.model.request.CreateProjectRequest;
 import com.example.TaskFlow.model.request.UpdateProjectRequest;
+import com.example.TaskFlow.model.response.ProjectFetchResponse;
 import com.example.TaskFlow.model.response.ProjectResponse;
+import com.example.TaskFlow.model.response.TasksResponse;
 import com.example.TaskFlow.reposervice.IAuthRepoService;
 import com.example.TaskFlow.reposervice.IProjectRepoService;
+import com.example.TaskFlow.reposervice.ITaskRepoService;
 import com.example.TaskFlow.service.IProjectService;
 import com.example.TaskFlow.util.JwtUtil;
 import com.example.TaskFlow.util.ProjectUtil;
@@ -15,6 +21,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -29,6 +36,15 @@ public class ProjectService implements IProjectService {
 
     @Autowired
     private IAuthRepoService authRepoService;
+
+    @Autowired
+    private ITaskRepoService taskRepoService;
+
+    @Autowired
+    private ProjectMapper projectMapper;
+
+    @Autowired
+    private TaskMapper taskMapper;
 
     @Override
     public ProjectResponse createProject(final CreateProjectRequest createProjectRequest) {
@@ -57,6 +73,20 @@ public class ProjectService implements IProjectService {
         Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new RuntimeException("Project not found with id: " + id));
         ProjectUtil.validateProject(project, getCurrentUser());
         projectRepoService.deleteProject(project);
+    }
+
+    @Override
+    public List<ProjectResponse> getProjects() {
+        List<Project> projects = projectRepoService.getProjectsByUserId(getCurrentUser().getId());
+        return projects.stream().map(project -> projectMapper.mapToProjectResponse(project)).toList();
+    }
+
+    @Override
+    public ProjectFetchResponse getProjectById(UUID id) {
+        Project project = projectRepoService.getProjectById(id).orElseThrow(() -> new RuntimeException("Project not found with id: " + id));
+        List<Task> tasks = taskRepoService.getTasksByProjectId(id);
+        List<TasksResponse> taskResponses = tasks.stream().map(task -> taskMapper.mapToTasksResponse(task)).toList();
+        return projectMapper.mapToProjectFetchResponse(project, taskResponses);
     }
 
     private User getCurrentUser() {
