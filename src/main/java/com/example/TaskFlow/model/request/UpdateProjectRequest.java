@@ -1,19 +1,16 @@
-package com.example.TaskFlow.model.response;
+package com.example.TaskFlow.model.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.UUID;
-
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class CreateProjectResponse {
-    private UUID id;
+public class UpdateProjectRequest {
+
     private String name;
     private String description;
-    private UUID ownerId;
 }

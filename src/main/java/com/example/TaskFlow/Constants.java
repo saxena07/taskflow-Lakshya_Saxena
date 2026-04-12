@@ -6,4 +6,9 @@ public class Constants {
     public static final String USER_ALREADY_EXISTS = "User with this email already exists.";
     public static final String INVALID_CREDENTIALS = "Invalid email or password.";
     public static final String USER_LOGGED_IN = "User logged in successfully.";
+
+    public static final String PROJECT_CREATED = "Project created successfully.";
+    public static final String PROJECT_UPDATED = "Project updated successfully.";
+    public static final String PROJECT_DELETED = "Project deleted successfully.";
+    public static final String PROJECT_NOT_FOUND = "Project not found.";
 }

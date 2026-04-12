@@ -6,6 +6,9 @@ import com.example.TaskFlow.repository.ProjectRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+import java.util.UUID;
+
 @Service
 public class ProjectRepoService implements IProjectRepoService {
 
@@ -20,5 +23,24 @@ public class ProjectRepoService implements IProjectRepoService {
             e.printStackTrace();
         }
         return null;
+    }
+
+    @Override
+    public Optional<Project> getProjectById(final UUID id) {
+        try {
+            return projectRepository.findById(id);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public void deleteProject(Project project) {
+        try {
+            projectRepository.delete(project);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
     }
 }
