@@ -1,0 +1,440 @@
+{
+  "info": {
+    "_postman_id": "d17c9e59-d9fd-48bd-b3d9-0fcc881eb3d2",
+    "name": "TaskFlow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "21725912"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Auth register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"name1\",\n    \"email\": \"name2@gmail.com\",\n    \"password\": \"password1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/auth/register",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Auth login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"testuser1@example.com\",\n    \"password\": \"password1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/auth/login",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "item": [
+        {
+          "name": "Project update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlcjJAZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjoiMjIyMjIyMjItMjIyMi0yMjIyLTIyMjItMjIyMjIyMjIyMjIyIiwiZW1haWwiOiJ0ZXN0dXNlcjJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzYwMjUzMDgsImV4cCI6MTc3NjExMTcwOH0.4DWiAbyKvrbuxzc7cCVM3QorBSIo4fZKsXwqISPllK0",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\" : \"project1 updated\",\n    \"description\" : \"updated cuted project\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/projects/824fd809-ff73-4693-8769-d0d43238a156",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "projects",
+                "824fd809-ff73-4693-8769-d0d43238a156"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Project create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYW1lM0BnbWFpbC5jb20iLCJ1c2VyX2lkIjoiYTM3ZWNhYWEtMjJhYS00Y2NiLThjZjUtOTMxODlhNTU2MjdiIiwiZW1haWwiOiJuYW1lM0BnbWFpbC5jb20iLCJpYXQiOjE3NzYwMTYyODUsImV4cCI6MTc3NjEwMjY4NX0.GI2tutioxf570utujugHjzZMI_Q6cqEzYRFq43C8s4Y",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\" : \"two project\",\n    \"description\" : \"one desc project\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/projects/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "projects",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Project get with tasks",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlcjJAZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjoiMjIyMjIyMjItMjIyMi0yMjIyLTIyMjItMjIyMjIyMjIyMjIyIiwiZW1haWwiOiJ0ZXN0dXNlcjJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzYwMjUzMDgsImV4cCI6MTc3NjExMTcwOH0.4DWiAbyKvrbuxzc7cCVM3QorBSIo4fZKsXwqISPllK0",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/projects/824fd809-ff73-4693-8769-d0d43238a156",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "projects",
+                "824fd809-ff73-4693-8769-d0d43238a156"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Projects of current user",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlcjJAZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjoiMjIyMjIyMjItMjIyMi0yMjIyLTIyMjItMjIyMjIyMjIyMjIyIiwiZW1haWwiOiJ0ZXN0dXNlcjJAZXhhbXBsZS5jb20iLCJpYXQiOjE3NzYwMjUzMDgsImV4cCI6MTc3NjExMTcwOH0.4DWiAbyKvrbuxzc7cCVM3QorBSIo4fZKsXwqISPllK0",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/projects/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "projects",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Project delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYW1lM0BnbWFpbC5jb20iLCJ1c2VyX2lkIjoiYTM3ZWNhYWEtMjJhYS00Y2NiLThjZjUtOTMxODlhNTU2MjdiIiwiZW1haWwiOiJuYW1lM0BnbWFpbC5jb20iLCJpYXQiOjE3NzYwMTYyODUsImV4cCI6MTc3NjEwMjY4NX0.GI2tutioxf570utujugHjzZMI_Q6cqEzYRFq43C8s4Y",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/projects/fe71ec5d-df46-4e18-8df6-ea10009e65e1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "projects",
+                "fe71ec5d-df46-4e18-8df6-ea10009e65e1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "item": [
+        {
+          "name": "Task create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJsYWtzaHlhOTlAZ21haWwuY29tIiwidXNlcl9pZCI6ImVmMTAxOGI2LThlNTAtNGEwYi04YzZiLWY3ODYwY2NiYzg5ZSIsImVtYWlsIjoibGFrc2h5YTk5QGdtYWlsLmNvbSIsImlhdCI6MTc3NTk3NzAwMiwiZXhwIjoxNzc2MDYzNDAyfQ.WHyB0DmjA1n4rD83j1QmTDaFe5lfQswvGriLilPmSzo",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\" : \"Barbie task 2\",\n    \"description\" : \"more cuter\",\n    \"priority\": \"HIGH\",\n    \"assigneeId\": \"361574a8-9f36-4eaf-b59d-b50b342060e3\",\n    \"dueDate\": \"2026-04-15\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/projects/4aa8d216-8256-43e8-bc5d-502557643e99/tasks",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "projects",
+                "4aa8d216-8256-43e8-bc5d-502557643e99",
+                "tasks"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Task Get",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJsYWtzaHlhOTlAZ21haWwuY29tIiwidXNlcl9pZCI6ImVmMTAxOGI2LThlNTAtNGEwYi04YzZiLWY3ODYwY2NiYzg5ZSIsImVtYWlsIjoibGFrc2h5YTk5QGdtYWlsLmNvbSIsImlhdCI6MTc3NTk3NzAwMiwiZXhwIjoxNzc2MDYzNDAyfQ.WHyB0DmjA1n4rD83j1QmTDaFe5lfQswvGriLilPmSzo",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/projects/4aa8d216-8256-43e8-bc5d-502557643e99/tasks?status=TODO",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "projects",
+                "4aa8d216-8256-43e8-bc5d-502557643e99",
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "TODO"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Task Update",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJsYWtzaHlhOTlAZ21haWwuY29tIiwidXNlcl9pZCI6ImVmMTAxOGI2LThlNTAtNGEwYi04YzZiLWY3ODYwY2NiYzg5ZSIsImVtYWlsIjoibGFrc2h5YTk5QGdtYWlsLmNvbSIsImlhdCI6MTc3NTk3NzAwMiwiZXhwIjoxNzc2MDYzNDAyfQ.WHyB0DmjA1n4rD83j1QmTDaFe5lfQswvGriLilPmSzo",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\" : \"Barbie updated task\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/tasks/3a08225c-ebdd-4a10-9941-178b6ab0fb64",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "tasks",
+                "3a08225c-ebdd-4a10-9941-178b6ab0fb64"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Task Delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuYW1lMkBnbWFpbC5jb20iLCJ1c2VyX2lkIjoiYzg1NWUxMGEtNzkzZi00ZTczLWFmMWYtMTkyOTYwODliZmViIiwiZW1haWwiOiJuYW1lMkBnbWFpbC5jb20iLCJpYXQiOjE3NzYwMTA4NzQsImV4cCI6MTc3NjA5NzI3NH0.xmTP2egfwpGuAArWaJaaIN390mCQW8PCPWdiJLdUIdw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/tasks/7a6800f8-3a47-4c0e-b0ab-f75393369159",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "tasks",
+                "7a6800f8-3a47-4c0e-b0ab-f75393369159"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
