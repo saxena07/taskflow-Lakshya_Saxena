@@ -11,9 +11,11 @@ import com.example.TaskFlow.service.IAuthService;
 import com.example.TaskFlow.util.JwtUtil;
 import com.example.TaskFlow.util.PasswordUtil;
 import com.example.TaskFlow.util.UserUtil;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+@Log4j2
 @Service
 public class AuthService implements IAuthService {
 
@@ -30,6 +32,7 @@ public class AuthService implements IAuthService {
                 .passwordHash(PasswordUtil.hashPassword(userRequest.getPassword()))
                 .email(userRequest.getEmail())
                 .build();
+        log.info("Registering user with email: {}", user.getEmail());
         user = authRepoService.registerUser(user);
         return UserAuthResponse.builder()
                 .id(user.getId())
@@ -42,12 +45,17 @@ public class AuthService implements IAuthService {
     @Override
     public UserLoginResponse loginUser(final UserLoginRequest userLoginRequest) {
         User user = authRepoService.getUserByEmail(userLoginRequest.getEmail())
-                .orElseThrow(() -> new EntityNotFoundException("User not found with email: " + userLoginRequest.getEmail()));
+                .orElseThrow(() -> {
+                    log.error("User not found with email: {}", userLoginRequest.getEmail());
+                    return new EntityNotFoundException("User not found with email: " + userLoginRequest.getEmail());
+                });
         UserUtil.validateActiveUser(user);
         Boolean isLoggedIn = PasswordUtil.verifyPassword(userLoginRequest.getPassword(), user.getPasswordHash());
         if (!isLoggedIn) {
+            log.error("Failed login attempt for email: {}", userLoginRequest.getEmail());
             throw new SecurityException("Invalid email or password");
         }
+        log.info("User logged in successfully with email: {}", userLoginRequest.getEmail());
         String jwtToken = jwtUtil.generateToken(user.getId(), user.getEmail());
         return UserLoginResponse.builder()
                 .token(jwtToken)

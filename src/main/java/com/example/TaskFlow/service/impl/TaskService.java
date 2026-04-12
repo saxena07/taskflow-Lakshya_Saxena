@@ -18,8 +18,8 @@ import com.example.TaskFlow.reposervice.IProjectRepoService;
 import com.example.TaskFlow.reposervice.ITaskRepoService;
 import com.example.TaskFlow.service.ITaskService;
 import com.example.TaskFlow.specification.TaskSpecification;
-import com.example.TaskFlow.util.ProjectUtil;
 import com.example.TaskFlow.util.TaskUtil;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.core.Authentication;
@@ -30,6 +30,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
+@Log4j2
 @Service
 public class TaskService implements ITaskService {
 
@@ -54,9 +55,15 @@ public class TaskService implements ITaskService {
     @Override
     public TaskResponse createTask(UUID projectId, final CreateTaskRequest createTaskRequest) {
         User assignee = authRepoService.getUserById(createTaskRequest.getAssigneeId())
-                .orElseThrow(() -> new EntityNotFoundException("User not found with email: " + createTaskRequest.getAssigneeId()));
+                .orElseThrow(() -> {
+                    log.error("Assignee not found with id: {}", createTaskRequest.getAssigneeId());
+                    return new EntityNotFoundException("Assignee not found with id: " + createTaskRequest.getAssigneeId());
+                });
         Project project = projectRepoService.getProjectById(projectId)
-                .orElseThrow(() -> new EntityNotFoundException("Project not found with id: " + projectId));
+                .orElseThrow(() -> {
+                    log.error("Project not found with id: {}", projectId);
+                    return new EntityNotFoundException("Project not found with id: " + projectId);
+                });
         Task task = Task.builder().title(createTaskRequest.getTitle())
                 .description(createTaskRequest.getDescription())
                 .priority(createTaskRequest.getPriority())
@@ -74,13 +81,17 @@ public class TaskService implements ITaskService {
                 .where(TaskSpecification.hasProjectId(projectId))
                 .and(TaskSpecification.hasStatus(taskStatus))
                 .and(TaskSpecification.hasAssignee(assigneeId));
+        log.info("Fetching tasks for project id: {}", projectId);
         List<Task> tasks = taskRepoService.getTasks(spec);
         return tasks.stream().map(task -> taskMapper.mapToTasksResponse(task)).toList();
     }
 
     @Override
     public TaskResponse updateTask(UUID id, UpdateTaskRequest updateTaskRequest) {
-        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new EntityNotFoundException("Task not found with id: " + id));
+        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> {
+            log.error("Task not found with id: {}", id);
+            return new EntityNotFoundException("Task not found with id: " + id);
+        });
         TaskUtil.validateTask(task, getCurrentUser());
         updateTask(task, updateTaskRequest);
         task = taskRepoService.createTask(task);
@@ -89,7 +100,10 @@ public class TaskService implements ITaskService {
 
     @Override
     public void deleteTask(UUID id) {
-        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> new EntityNotFoundException("Task not found with id: " + id));
+        Task task = taskRepoService.getTaskById(id).orElseThrow(() -> {
+            log.error("Task not found with id: {}", id);
+            return new EntityNotFoundException("Task not found with id: " + id);
+        });
         TaskUtil.validateTask(task, getCurrentUser());
         taskRepoService.deleteTask(task);
     }
@@ -112,7 +126,10 @@ public class TaskService implements ITaskService {
         }
         if (updateTaskRequest.getAssigneeId() != null) {
             User assignee = authRepoService.getUserById(updateTaskRequest.getAssigneeId())
-                    .orElseThrow(() -> new EntityNotFoundException("Assignee not found with email: " + updateTaskRequest.getAssigneeId()));
+                    .orElseThrow(() -> {
+                        log.error("Assignee not found with email: {}", updateTaskRequest.getAssigneeId());
+                        return new EntityNotFoundException("Assignee not found with email: " + updateTaskRequest.getAssigneeId());
+                    });
             task.setAssignee(assignee);
         }
     }
@@ -122,6 +139,9 @@ public class TaskService implements ITaskService {
                 SecurityContextHolder.getContext().getAuthentication();
         String userEmail = auth.getPrincipal().toString();
         return authRepoService
-                .getUserByEmail(userEmail).orElseThrow(() -> new EntityNotFoundException("User not found with email: " + userEmail));
+                .getUserByEmail(userEmail).orElseThrow(() -> {
+                    log.error("User not found with email: {}", userEmail);
+                    return new EntityNotFoundException("User not found with email: " + userEmail);
+                });
     }
 }

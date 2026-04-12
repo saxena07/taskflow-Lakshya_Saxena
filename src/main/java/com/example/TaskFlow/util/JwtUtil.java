@@ -5,14 +5,15 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.Date;
-import java.util.List;
 import java.util.UUID;
 
+@Log4j2
 @Component
 public class JwtUtil {
 
@@ -25,6 +26,7 @@ public class JwtUtil {
     }
 
     public String generateToken(UUID userId, String email) {
+        log.info("Generating JWT token for user: {}", email);
         return Jwts.builder()
                 .setSubject(email)
                 .claim("user_id", userId)
@@ -44,26 +46,12 @@ public class JwtUtil {
         }
     }
 
-    public String extractUsername(String token) {
-        return extractClaims(token).getSubject();
-    }
-
     public Claims extractClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())
                 .build()
                 .parseClaimsJws(token)
                 .getBody();
-    }
-
-    public boolean isTokenExpired(String token) {
-        return extractClaims(token)
-                .getExpiration()
-                .before(new Date());
-    }
-
-     public List<String> getUserRoles(String token) {
-        return extractClaims(token).get("roles", List.class);
     }
 
 }
