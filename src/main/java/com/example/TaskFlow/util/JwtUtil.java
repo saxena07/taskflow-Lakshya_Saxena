@@ -6,6 +6,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
@@ -17,7 +18,8 @@ import java.util.UUID;
 @Component
 public class JwtUtil {
 
-    private static final String SECRET_KEY = "my-super-secret-key-my-super-secret-key"; // min 256-bit
+    @Value("${jwt.secret}")
+    private String SECRET_KEY;
 
     private static final long EXPIRATION_TIME = 24 * 60 * 60 * 1000; // 24 hours
 
