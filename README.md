@@ -22,6 +22,9 @@ One-command setup using Docker <br>
 
 <h2>2. Architecture Decisions</h2>
 
+<img width="1238" height="808" alt="image" src="https://github.com/user-attachments/assets/1bbd324d-fb4f-4e13-93f7-cac5af1530fd" />
+
+
 * Used **Flyway** for database migrations in Spring Boot, which is conceptually equivalent to tools like `golang-migrate`, `goose`, or `dbmate` in Go—ensuring version-controlled and repeatable schema changes.
 * Chose **Log4j2** for logging, aligning with structured logging approaches similar to `slog`, `zap`, or `logrus` in Go, enabling better observability and debugging.
 * Introduced **utility classes** for common reusable logic (e.g., password handling, date-time utilities) to reduce duplication and improve code maintainability, at the cost of careful static usage management.
